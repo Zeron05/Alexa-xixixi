@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для aur1ela ❤️</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:#050505;color:#ff244f;font-family:Consolas,Monaco,monospace;display:flex;align-items:center;justify-content:center;overflow:hidden}
+main{text-align:center;width:100%;padding:24px}
+#heart{white-space:pre;line-height:1.08;font-size:clamp(10px,2.7vw,19px);text-shadow:0 0 8px #ff1744,0 0 22px #ff1744;min-height:240px}
+.caption{opacity:0;transition:opacity 1.5s;margin-top:24px;font-size:clamp(16px,4vw,25px);text-shadow:0 0 12px #ff1744}
+.caption.show{opacity:1}.from{font-size:clamp(13px,3vw,18px);color:#ff8297;margin-top:12px}
+button{margin-top:24px;background:#16050a;color:#ff4265;border:1px solid #ff244f;padding:12px 20px;border-radius:20px;font:inherit;cursor:pointer;box-shadow:0 0 12px #7e102a}
+</style>
+</head>
+<body>
+<main>
+<div id="heart"></div>
+<div class="caption" id="caption">Ты особенная. ❤️<div class="from">От zeron для aur1ela</div></div>
+<button id="start">Открыть послание ❤️</button>
+</main>
+<script>
+const art = [
+"       ******           ******       ",
+"     **********     **********     ",
+"   ************** **************   ",
+"  *******************************  ",
+"  *******************************  ",
+"   *****************************   ",
+"    ***************************    ",
+"      ***********************      ",
+"        *******************        ",
+"          ***************          ",
+"            ***********            ",
+"              *******              ",
+"                ***                ",
+"                 *                 "
+].join("\n");
+const heart=document.getElementById("heart"), caption=document.getElementById("caption"), btn=document.getElementById("start");
+btn.addEventListener("click",()=>{
+ btn.style.display="none"; let i=0; heart.textContent="";
+ const timer=setInterval(()=>{heart.textContent=art.slice(0,++i);if(i>=art.length){clearInterval(timer);caption.classList.add("show");}},22);
+});
+</script>
+</body>
+</html>
